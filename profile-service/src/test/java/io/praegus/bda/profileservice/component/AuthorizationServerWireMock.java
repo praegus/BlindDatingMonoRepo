@@ -1,4 +1,4 @@
-package io.praegus.bda.profileservice.support;
+package io.praegus.bda.profileservice.component;
 
 
 import com.github.tomakehurst.wiremock.WireMockServer;

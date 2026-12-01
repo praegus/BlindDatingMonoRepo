@@ -14,7 +14,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Map;
-import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -28,19 +27,17 @@ public class ProfileUpdateSteps {
 
     @Given("I ensure a profile for user {string}")
     public void createProfileForUser(String username) {
-        state.setUsername(username.substring(0, Math.min(username.length(), 4))
-                + UUID.randomUUID().toString().replace("-", "").substring(0, 16));
-        state.setLatestResponse(apiSteps.baseRequest()
+        state.setLatestResponse(apiSteps.baseRequest(username)
                 .put("/account/profile"));
 
         assertThat(state.getLatestResponse().statusCode()).isEqualTo(200);
-        assertThat(state.getLatestResponse().jsonPath().getString("username")).isEqualTo(state.getUsername());
+        assertThat(state.getLatestResponse().jsonPath().getString("username")).isEqualTo(username);
     }
 
     @DataTableType(replaceWithEmptyString = "[empty]")
     public Profile transform(Map<String, String> entry) {
         return Profile.builder()
-                .username(entry.getOrDefault("username", state.getUsername()))
+                .username(entry.get("username"))
                 .firstname(entry.getOrDefault("firstname", "Fin"))
                 .lastname(entry.getOrDefault("lastname", "Kingma"))
                 .additionalInfo(entry.getOrDefault("additionalInfo", ""))
@@ -80,9 +77,9 @@ public class ProfileUpdateSteps {
         return Boolean.parseBoolean(value);
     }
 
-    @When("I update profile {string} with")
+    @When("user {string} updates his profile with")
     public void updateProfileWith(String username, Profile profile) {
-        state.setLatestResponse(apiSteps.baseRequest()
+        state.setLatestResponse(apiSteps.baseRequest(username)
                 .body(profile)
                 .put("/profiles/{username}", username));
     }

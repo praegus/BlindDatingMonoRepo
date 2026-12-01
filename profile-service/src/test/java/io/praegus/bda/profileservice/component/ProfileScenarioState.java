@@ -8,16 +8,7 @@ import org.springframework.stereotype.Component;
 @ScenarioScope
 public class ProfileScenarioState {
 
-    private String username;
     private Response latestResponse;
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
 
     public Response getLatestResponse() {
         return latestResponse;

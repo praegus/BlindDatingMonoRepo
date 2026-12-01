@@ -2,7 +2,6 @@ package io.praegus.bda.profileservice.component;
 
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import io.praegus.bda.profileservice.support.AuthorizationServerWireMock;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,9 +21,9 @@ public class ApiSteps {
     @Autowired
     private ProfileScenarioState state;
 
-    @When("I retrieve {string}")
-    public void get(String url) {
-        var response = baseRequest().get(url);
+    @When("user {string} retrieves {string}")
+    public void get(String username, String url) {
+        var response = baseRequest(username).get(url);
         state.setLatestResponse(response);
     }
 
@@ -38,11 +37,11 @@ public class ApiSteps {
         assertThat(state.getLatestResponse().statusCode()).isEqualTo(expectedStatus);
     }
 
-    public RequestSpecification baseRequest() {
+    public RequestSpecification baseRequest(String username) {
         return given()
                 .port(port)
                 .contentType(ContentType.JSON)
                 .auth()
-                .oauth2(AuthorizationServerWireMock.generateJwtToken(state.getUsername(), Collections.emptyList()));
+                .oauth2(AuthorizationServerWireMock.generateJwtToken(username, Collections.emptyList()));
     }
 }
