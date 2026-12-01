@@ -4,11 +4,11 @@
   <component name="MavenProjectsManager">
     <option name="originalFiles">
       <list>
-        <option value="$PROJECT_DIR$/profile-service/pom.xml" />
-        <option value="$PROJECT_DIR$/matching-service/pom.xml" />
-        <option value="$PROJECT_DIR$/websocket-service/pom.xml" />
         <option value="$PROJECT_DIR$/date-service/pom.xml" />
         <option value="$PROJECT_DIR$/location-service/pom.xml" />
+        <option value="$PROJECT_DIR$/matching-service/pom.xml" />
+        <option value="$PROJECT_DIR$/profile-service/pom.xml" />
+        <option value="$PROJECT_DIR$/websocket-service/pom.xml" />
       </list>
     </option>
   </component>
