@@ -3,14 +3,6 @@
 ### Requirement: User profiles can be created and loaded by username
 The system SHALL provision a profile with a unique username from the authenticated Keycloak identity and SHALL allow its owner to load it for editing in the frontend. Authentication and the explicit public service-read exceptions are specified in [authentication](../authentication/spec.md).
 
-#### Scenario: Create a new profile
-<!-- openspec-id: profile-lifecycle.create-new-profile -->
-- **WHEN** a client submits a new username that does not already exist
-- **THEN** the profile service creates a persisted profile record with that username and default profile substructures
-
-**Verification**
-- [ProfileServiceCreateProfileTest.shouldCreateAndPersistNewProfileWithInitializedSubstructures](../../../profile-service/src/test/java/io/praegus/bda/profileservice/business/ProfileServiceCreateProfileTest.java)
-
 #### Scenario: Frontend treats successful creation as navigation to the profile page
 - **WHEN** the frontend submits a profile creation request and the backend responds with success semantics for creation
 - **THEN** the user is routed to the created profile page for that username
