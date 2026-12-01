@@ -53,12 +53,6 @@ public final class AuthorizationServerWireMock implements ApplicationContextInit
         stubJwksEndpoint();
     }
 
-    public static synchronized void stop() {
-        if (SERVER.isRunning()) {
-            SERVER.stop();
-        }
-    }
-
     public static String issuerUri() {
         start();
         return SERVER.baseUrl();
@@ -70,6 +64,7 @@ public final class AuthorizationServerWireMock implements ApplicationContextInit
     }
 
     public static String generateJwtToken(
+        String username,
         List<String> roles
     ) {
         try {
@@ -82,7 +77,10 @@ public final class AuthorizationServerWireMock implements ApplicationContextInit
                             .build(),
                     new JWTClaimsSet.Builder()
                             .issuer(issuerUri())
-                            .subject("component-test-user")
+                            .audience("profile-service")
+                            .subject("component-test-" + username)
+                            .claim("azp", "blinddating-frontend")
+                            .claim("preferred_username", username)
                             .issueTime(Date.from(now))
                             .expirationTime(Date.from(now.plusSeconds(300)))
                             .claim("roles", roles)
