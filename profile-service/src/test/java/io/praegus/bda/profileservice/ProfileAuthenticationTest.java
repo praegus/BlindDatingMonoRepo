@@ -28,7 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /** Real security chain, JWT validation, services, PostgreSQL and Flyway; only identity-provider HTTP is stubbed. */
 @AutoConfigureMockMvc
-class ProfileAuthenticationTest extends SupportsPostgresIntegrationTests {
+class ProfileAuthenticationTest extends BaseIntegrationTest {
     private static final String ISSUER = "https://identity.example.test/realms/blinddating";
     private static final RSAKey SIGNING_KEY = signingKey();
 
