@@ -1,8 +1,12 @@
 package io.praegus.bda.profileservice.support;
 
+import com.github.tomakehurst.wiremock.WireMockServer;
+import com.github.tomakehurst.wiremock.client.WireMock;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
-import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
-import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.boot.test.util.TestPropertyValues;
+import org.springframework.context.ApplicationContextInitializer;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.context.event.ContextClosedEvent;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
@@ -10,25 +14,13 @@ import static com.github.tomakehurst.wiremock.client.WireMock.post;
 import static com.github.tomakehurst.wiremock.client.WireMock.postRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 
-public final class LocationServiceLandscapeInitializer {
+public final class LocationServiceLandscapeInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
 
-    private LocationServiceLandscapeInitializer() {
-    }
-
-    public static final WireMockExtension LOCATION_SERVICE = WireMockExtension.newInstance()
-            .options(WireMockConfiguration.wireMockConfig().dynamicPort())
-            .build();
-
-    public static void registerProperties(DynamicPropertyRegistry registry) {
-        registry.add("endpoints.locationservice", LOCATION_SERVICE::baseUrl);
-    }
-
-    public static void reset() {
-        LOCATION_SERVICE.resetAll();
-    }
+    private static final WireMockServer locationService =
+            new WireMockServer(WireMockConfiguration.wireMockConfig().dynamicPort());
 
     public static void stubUnresolvedLocationLookup() {
-        LOCATION_SERVICE.stubFor(post(urlEqualTo("/location"))
+        locationService.stubFor(post(urlEqualTo("/location"))
                 .willReturn(aResponse()
                         .withHeader("Content-Type", "application/json")
                         .withBody("""
@@ -39,7 +31,23 @@ public final class LocationServiceLandscapeInitializer {
     }
 
     public static void verifyLocationLookupCalled() {
-        LOCATION_SERVICE.verify(postRequestedFor(urlEqualTo("/location"))
+        locationService.verify(postRequestedFor(urlEqualTo("/location"))
                 .withHeader("Content-Type", equalTo("application/json")));
+    }
+
+    @Override
+    public void initialize(ConfigurableApplicationContext applicationContext) {
+        locationService.start();
+        stubUnresolvedLocationLookup();
+
+        WireMock.configureFor(locationService.getOptions().bindAddress(), locationService.port());
+        TestPropertyValues.of(
+                "endpoints.locationService=" + locationService.baseUrl()
+        ).applyTo(applicationContext);
+        applicationContext.addApplicationListener(event -> {
+            if (event instanceof ContextClosedEvent) {
+                locationService.stop();
+            }
+        });
     }
 }
