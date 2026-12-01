@@ -27,8 +27,8 @@ public class ProfileUpdateSteps {
 
     @Given("I ensure a profile for user {string}")
     public void createProfileForUser(String username) {
-        state.setLatestResponse(apiSteps.baseRequest(username)
-                .put("/account/profile"));
+        apiSteps.baseRequest(username)
+                .put("/account/profile");
 
         assertThat(state.getLatestResponse().statusCode()).isEqualTo(200);
         assertThat(state.getLatestResponse().jsonPath().getString("username")).isEqualTo(username);
@@ -79,8 +79,8 @@ public class ProfileUpdateSteps {
 
     @When("user {string} updates his profile with")
     public void updateProfileWith(String username, Profile profile) {
-        state.setLatestResponse(apiSteps.baseRequest(username)
+        apiSteps.baseRequest(username)
                 .body(profile)
-                .put("/profiles/{username}", username));
+                .put("/profiles/{username}", username);
     }
 }

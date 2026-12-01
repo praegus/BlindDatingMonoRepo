@@ -11,7 +11,7 @@ public class Hooks {
 
     @After
     public void after(Scenario scenario) {
-        if (scenario.isFailed()) {
+        if (scenario.isFailed() && state.getLatestResponse() != null) {
             state.getLatestResponse().prettyPeek();
         }
     }
