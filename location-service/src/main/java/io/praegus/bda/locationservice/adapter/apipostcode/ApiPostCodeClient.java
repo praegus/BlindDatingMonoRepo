@@ -3,21 +3,13 @@ package io.praegus.bda.locationservice.adapter.apipostcode;
 import org.openapitools.model.Address;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.stereotype.Repository;
-import org.springframework.util.LinkedMultiValueMap;
-import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 
 import java.math.BigDecimal;
 import java.util.Collections;
 
-/**
- * liever straks dit vervangen door https://postcode.tech/ te gebruiken, maar ik krijg geen verificatie mail en kan geen apikey krijgen hierdoor.
- */
 @Repository
 public class ApiPostCodeClient {
 
@@ -34,8 +26,8 @@ public class ApiPostCodeClient {
             return address;
         }
 
-        address.setLongitude(new BigDecimal(String.valueOf(response.getBody().longitude())));
-        address.setLatitude(new BigDecimal(String.valueOf(response.getBody().latitude())));
+        address.setLongitude(new BigDecimal(String.valueOf(response.getBody().geo().lon())));
+        address.setLatitude(new BigDecimal(String.valueOf(response.getBody().geo().lat())));
         address.setValid(true);
         return address;
     }
@@ -46,15 +38,20 @@ public class ApiPostCodeClient {
         }
 
         HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+        headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
-        MultiValueMap<String, String> map= new LinkedMultiValueMap<>();
-        map.add("zipcode", zipCode.replaceAll(" ", ""));
-        map.add("housenumber", houseNumber);
+        headers.setBearerAuth("e5d2e31c-6a94-41c5-9e0c-1d4a38db9f98");
 
-        HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(map, headers);
+        HttpEntity<Void> entity = new HttpEntity<>(headers);
         try {
-            return restTemplate.postForEntity("https://api-postcode.nl/api/postcode", request, AddressResponse.class);
+            return restTemplate.exchange(
+                    "https://postcode.tech/api/v1/postcode/full?postcode="
+                            + zipCode.replaceAll(" ", "")
+                            + "&number=" + houseNumber,
+                    HttpMethod.GET,
+                    entity,
+                    AddressResponse.class
+            );
         } catch (Exception e) {
             logger.error("Error retrieving postcode details", e);
             return ResponseEntity.notFound().build();
