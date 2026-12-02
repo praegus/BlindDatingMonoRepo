@@ -5,8 +5,6 @@ Library     Collections
 
 *** Variables ***
 ${base_url}      http://location-service.blinddatingapp.finkingma.com
-&{coordinate_1}     longitude=      latitude=
-&{coordinate_2}     longitude=      latitude=
 
 *** Test Cases ***
 Doe check met postcode en huisnummer
