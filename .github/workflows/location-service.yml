@@ -1,6 +1,10 @@
 name: location service CI
 
 on:
+  pull_request:
+    paths:
+      - 'location-service/**'
+      - '.github/workflows/location-service.yml'
   push:
     paths:
       - 'location-service/**'
@@ -8,8 +12,50 @@ on:
     branches: [ "main" ]
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: robot tests
+        uses: tarathep/robotframework-github-action@v1.0
+        with:
+          tests_dir: '${{ github.workspace }}/location-service/robot-tests/'
+          reports_dir: '${{ github.workspace }}/log'
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          path: ./log
+          name: robot-test-results
+          retention-days: 1
+
+      - name: Report HTML Preview
+        if: always()
+        id: report_html_preview
+        uses: pavi2410/html-preview-action@v5
+        with:
+          html_file: report.html
+          site_root: ./log
+          upload: auto
+          job_summary: false
+
+      - name: Log HTML Preview
+        if: always()
+        id: log_html_preview
+        uses: pavi2410/html-preview-action@v5
+        with:
+          html_file: log.html
+          site_root: ./log
+          upload: auto
+          job_summary: false
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     steps:
       - name: Log in to Docker Hub
