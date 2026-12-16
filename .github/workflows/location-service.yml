@@ -5,11 +5,12 @@ on:
     paths:
       - 'location-service/**'
       - '.github/workflows/location-service.yml'
-    branches: [ "main" ]
+    branches: [ "main", "rf-testing" ]
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     steps:
       - name: Log in to Docker Hub
