@@ -38,6 +38,16 @@ jobs:
           upload: auto
           job_summary: true
 
+      - name: HTML Preview
+        if: always()
+        id: html_preview
+        uses: pavi2410/html-preview-action@v5
+        with:
+          html_file: log.html
+          site_root: ./log
+          upload: auto
+          job_summary: true
+
   deploy:
     runs-on: ubuntu-latest
     needs: test
