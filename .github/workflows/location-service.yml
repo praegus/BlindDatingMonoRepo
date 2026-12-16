@@ -8,8 +8,20 @@ on:
     branches: [ "main", "rf-testing" ]
 
 jobs:
+  test:
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: robot tests
+        uses: tarathep/robotframework-github-action@v1.0
+        with:
+          tests_dir: '${{ github.workspace }}/tests/robot'
+          reports_dir: '${{ github.workspace }}/tests/robot/reports'
+
   deploy:
     runs-on: ubuntu-latest
+    needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     steps:
