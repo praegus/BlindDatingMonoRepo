@@ -28,7 +28,7 @@ jobs:
           name: robot-test-results
           retention-days: 1
 
-      - name: HTML Preview
+      - name: Report HTML Preview
         if: always()
         id: html_preview
         uses: pavi2410/html-preview-action@v5
@@ -38,7 +38,7 @@ jobs:
           upload: auto
           job_summary: true
 
-      - name: HTML Preview
+      - name: Log HTML Preview
         if: always()
         id: html_preview
         uses: pavi2410/html-preview-action@v5
