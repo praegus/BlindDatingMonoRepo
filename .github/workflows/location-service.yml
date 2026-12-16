@@ -36,7 +36,7 @@ jobs:
           html_file: report.html
           site_root: ./log
           upload: auto
-          job_summary: true
+          job_summary: false
 
       - name: Log HTML Preview
         if: always()
@@ -46,7 +46,7 @@ jobs:
           html_file: log.html
           site_root: ./log
           upload: auto
-          job_summary: true
+          job_summary: false
 
   deploy:
     runs-on: ubuntu-latest

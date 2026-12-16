@@ -11,7 +11,7 @@ Doe check met postcode en huisnummer
     [Documentation]     voer een request uit voor een geldige postcode en huisnummer
 
     Create Session   test   ${base_url}
-    &{request_body }        Create Dictionary   streetNumber=15     postalCode=13246
+    &{request_body }        Create Dictionary   streetNumber=15     postalCode=5411CE
     ${response}             POST On Session     test        /location       json=${request_body}
 
     Status Should Be  200   ${response}
