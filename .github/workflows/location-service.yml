@@ -1,11 +1,15 @@
 name: location service CI
 
 on:
+  pull_request:
+    paths:
+      - 'location-service/**'
+      - '.github/workflows/location-service.yml'
   push:
     paths:
       - 'location-service/**'
       - '.github/workflows/location-service.yml'
-    branches: [ "main", "rf-testing" ]
+    branches: [ "main" ]
 
 jobs:
   test:
