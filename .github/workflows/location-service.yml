@@ -30,7 +30,7 @@ jobs:
 
       - name: Report HTML Preview
         if: always()
-        id: html_preview
+        id: report_html_preview
         uses: pavi2410/html-preview-action@v5
         with:
           html_file: report.html
@@ -40,7 +40,7 @@ jobs:
 
       - name: Log HTML Preview
         if: always()
-        id: html_preview
+        id: log_html_preview
         uses: pavi2410/html-preview-action@v5
         with:
           html_file: log.html
