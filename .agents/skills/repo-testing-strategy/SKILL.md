@@ -10,6 +10,7 @@ Use this skill for repository-wide testing decisions that are broader than a sin
 Do not duplicate framework-specific mechanics that are already covered by existing skills:
 
 - Use `angular-testing` for Angular unit and component test implementation details.
+- Use `component-testing` for microservice black-box scenarios, controllable environments, and public-behavior coverage.
 - Use `spring-boot-testing` for Spring Boot slice, integration, and assertion patterns.
 - Use `api-contract-testing` for HTTP contract tooling and provider/consumer verification details.
 - Use `playwright` only when the task needs real browser automation from the terminal.
@@ -50,6 +51,8 @@ Use this default order:
 4. End-to-end test
 
 Move upward only if a lower level cannot cover the risk credibly.
+
+Unit tests can cover detailed rule variations, while at least one component scenario exercises the surrounding flow unless the complete functionality fits within one unit. Existing component coverage may be sufficient for a new story. HTTP mapping, persistence, and event publication span that boundary; when extending HTTP mapping, ensure a component scenario supplies and checks the new fields, leaving detailed variations to unit tests.
 
 Prefer failures to appear where the owning team can fix them:
 
