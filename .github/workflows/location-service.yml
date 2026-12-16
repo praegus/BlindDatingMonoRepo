@@ -17,8 +17,8 @@ jobs:
       - name: robot tests
         uses: tarathep/robotframework-github-action@v1.0
         with:
-          tests_dir: '${{ github.workspace }}/tests/robot'
-          reports_dir: '${{ github.workspace }}/tests/robot/reports'
+          tests_dir: '${{ github.workspace }}/location-service/robot-tests/'
+          reports_dir: '${{ github.workspace }}/log'
 
   deploy:
     runs-on: ubuntu-latest
