@@ -21,6 +21,7 @@ jobs:
           reports_dir: '${{ github.workspace }}/log'
 
       - name: Upload artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           path: ./log
